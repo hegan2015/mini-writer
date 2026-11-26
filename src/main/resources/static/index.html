@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniWriter · 写作 Agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">MiniWriter <span class="ver">v1 · DeepSeek</span></div>
+  <div class="phases" id="phases">
+    <div class="phase" data-phase="REQUIREMENT">需求</div>
+    <div class="phase" data-phase="OUTLINE">大纲</div>
+    <div class="phase" data-phase="DRAFT">稿件</div>
+    <div class="phase" data-phase="FINAL">终稿</div>
+  </div>
+  <div class="header-right">
+    <span id="tokenInfo" class="token-info"></span>
+    <button id="newTaskBtn" class="btn">新任务</button>
+  </div>
+</header>
+
+<main>
+  <section class="chat-panel">
+    <div id="messages" class="messages">
+      <div class="msg assistant">
+        <div class="bubble">你好，我是 MiniWriter。告诉我你想写什么——比如「写一篇关于远程办公的公众号文章，2000 字，轻松一点」。我会加载对应的写作规范，出大纲、成稿、自查，产物都在右侧「产物」里。</div>
+      </div>
+    </div>
+    <div class="input-row">
+      <textarea id="input" rows="2" placeholder="描述你的写作需求…（Enter 发送，Shift+Enter 换行）"></textarea>
+      <button id="sendBtn" class="btn primary">发送</button>
+    </div>
+  </section>
+
+  <aside class="side-panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="trace">轨迹</button>
+      <button class="tab" data-tab="files">产物</button>
+      <button class="tab" data-tab="memory">记忆</button>
+    </div>
+    <div id="tab-trace" class="tab-body active"><div class="empty">工具调用轨迹会实时显示在这里</div></div>
+    <div id="tab-files" class="tab-body">
+      <div id="fileList" class="file-list"></div>
+      <div id="fileView" class="file-view hidden">
+        <div class="file-view-head">
+          <button id="backBtn" class="btn small">← 列表</button>
+          <span id="fileName"></span>
+          <a id="downloadLink" class="btn small" href="#">下载</a>
+        </div>
+        <div id="fileContent" class="md"></div>
+      </div>
+    </div>
+    <div id="tab-memory" class="tab-body"><div id="memoryContent" class="md"><div class="empty">暂无长期记忆</div></div></div>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

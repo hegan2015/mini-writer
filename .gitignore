@@ -1,0 +1,10 @@
+target/
+workspace/
+*.log
+.DS_Store
+.idea/
+*.iml
+.vscode/
+.apikey
+logs/
+run/
